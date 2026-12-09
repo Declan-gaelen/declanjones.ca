@@ -27,6 +27,13 @@ Without Spotify values, everything works except the "Last played" line, which ke
 
 ## Deploying
 
+Every push to `main` deploys automatically through GitHub Actions (`.github/workflows/deploy.yml`). The workflow needs two repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with the **Account → Cloudflare Pages → Edit** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: the account that owns the `declanjones` Pages project.
+
+To deploy by hand from your machine instead:
+
 ```sh
 npx wrangler login    # once
 npm run deploy
