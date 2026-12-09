@@ -4,3 +4,9 @@
 name = "declanjones"
 pages_build_output_dir = "./public"
 compatibility_date = "2026-11-01"
+
+# Workers KV for the "Currently" sticker (functions/api/currently.js).
+# Edit the "currently" key in the dashboard: Storage & databases → Workers KV → currently.
+[[kv_namespaces]]
+binding = "SITE_KV"
+id = "cb150369521e4a298cc8f14a8097bcf3"

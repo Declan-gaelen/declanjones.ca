@@ -203,10 +203,8 @@
 
   <section class="sticker s-blue" style="--tilt:-1deg">
     <h2>📍 Currently</h2>
-    <ul>
-      <li>Working on: surviving finals</li>
-      <li>Reading: the syllabus</li>
-      <li>Learning: nothing</li>
+    <ul id="currently">
+      <li>... fixing this site, apparently</li>
     </ul>
   </section>
 
@@ -370,6 +368,20 @@ async function updateListening() {
 }
 updateListening();
 setInterval(() => { if (!document.hidden) updateListening(); }, 60000);
+
+// "Currently" sticker (from functions/api/currently.js, edited in Cloudflare KV).
+// If the request fails or KV is empty, the fallback line in the HTML stays.
+(async () => {
+  try {
+    const r = await fetch("/api/currently");
+    if (!r.ok) return;
+    const { items } = await r.json();
+    if (!Array.isArray(items) || !items.length) return;
+    document.getElementById("currently").replaceChildren(
+      ...items.map(text => Object.assign(document.createElement("li"), { textContent: text }))
+    );
+  } catch (_) {}
+})();
 
 // Toast helper
 const toastEl = document.getElementById("toast");
