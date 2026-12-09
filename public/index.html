@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declan Jones</title>
+<meta name="description" content="The little corner of the internet belonging to Declan Jones.">
+<link rel="canonical" href="https://declanjones.ca/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://declanjones.ca/">
+<meta property="og:title" content="Declan Jones">
+<meta property="og:description" content="The little corner of the internet belonging to Declan Jones.">
+<meta name="twitter:card" content="summary">
+<!-- ✏️ TODO: add a 1200×630 preview image as og.png, uncomment the next line,
+     and change twitter:card above to "summary_large_image".
+<meta property="og:image" content="https://declanjones.ca/og.png"> -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f0e4;
+    --ink: #17140f;
+    --red: #e8432e;
+    --blue: #3b5bdb;
+    --yellow: #ffcf3f;
+    --green: #2fb380;
+    --pink: #ff8fb1;
+    --shadow: 5px 5px 0 var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(23,20,15,.12) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    transition: background-color .4s;
+  }
+  html.party { animation: party 2s linear infinite; }
+  @keyframes party { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  header {
+    min-height: 62vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4rem 1.25rem 2rem; text-align: center; position: relative;
+  }
+  .greeting {
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper);
+    padding: .4rem .8rem; border-radius: 999px; margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(3.4rem, 13vw, 10rem);
+    font-weight: 800; line-height: .9; letter-spacing: -.04em;
+    user-select: none; cursor: default;
+  }
+  h1 .word { display: inline-block; white-space: nowrap; }
+  h1 .l {
+    display: inline-block;
+    transition: transform .25s cubic-bezier(.3,1.8,.5,1), color .2s;
+  }
+  h1 .l:hover { transform: translateY(-.18em) rotate(var(--r, -8deg)); color: var(--c, var(--red)); }
+  h1 .l.spin { animation: spin .7s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tagline {
+    margin-top: 1.5rem; font-size: clamp(1.1rem, 2.6vw, 1.5rem); max-width: 34ch;
+  }
+  .hint { margin-top: 1.2rem; font-size: .8rem; opacity: .55; }
+
+  /* stickers */
+  .board {
+    position: relative;
+    max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 5rem;
+    display: grid; gap: 1.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .sticker {
+    background: #fff; border: 3px solid var(--ink); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 1.3rem 1.3rem 1.4rem;
+    transform: rotate(var(--tilt, 0deg));
+    transition: box-shadow .15s, transform .15s;
+    position: relative; touch-action: auto;
+  }
+  .sticker.grabbable { cursor: grab; }
+  .sticker p, .sticker li { cursor: text; }
+  .sticker h2, .tape { user-select: none; }
+  .sticker.dragging { cursor: grabbing; user-select: none; box-shadow: 10px 12px 0 var(--ink); z-index: 50; transition: none; }
+  .sticker:hover { transform: rotate(var(--tilt, 0deg)) translateY(-3px); }
+  .sticker h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: .6rem; display: flex; gap: .5rem; align-items: center; }
+  .sticker p, .sticker li { font-size: 1.02rem; line-height: 1.5; }
+  .sticker ul { list-style: none; display: grid; gap: .45rem; }
+  .sticker li::before { content: "→ "; font-weight: 700; }
+  .sticker li a { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .tape {
+    position: absolute; top: -14px; left: 50%; width: 90px; height: 26px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255,207,63,.75); border: 1px dashed rgba(23,20,15,.25);
+  }
+  .s-yellow { background: var(--yellow); }
+  .s-blue { background: var(--blue); color: #fff; }
+  .s-pink { background: var(--pink); }
+  .s-green { background: var(--green); color: var(--ink); }
+
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1rem;
+    background: var(--ink); color: var(--paper);
+    border: 3px solid var(--ink); border-radius: 12px;
+    padding: .65rem 1.1rem; cursor: pointer; margin-top: .9rem;
+    box-shadow: 3px 3px 0 var(--red);
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--red); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--red); }
+  #fact { min-height: 4.6em; font-size: 1.1rem; }
+  #fact.pop { animation: pop .35s cubic-bezier(.3,1.8,.5,1); }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+
+  .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .3rem; }
+  .links a {
+    color: inherit; text-decoration: none; font-weight: 700;
+    border: 2.5px solid currentColor; border-radius: 999px; padding: .35rem .85rem;
+    transition: background .15s, color .15s;
+  }
+  .links a:hover { background: #fff; color: var(--blue); }
+
+  .counter { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+
+  footer {
+    text-align: center; padding: 2rem 1rem 3rem; font-size: .85rem;
+  }
+  footer span { opacity: .6; }
+
+  /* burst particles */
+  .p {
+    position: fixed; pointer-events: none; z-index: 999; font-size: 1.4rem;
+    animation: fly .9s cubic-bezier(.2,.7,.4,1) forwards;
+  }
+  @keyframes fly {
+    to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.4); opacity: 0; }
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 150%);
+    background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: 12px;
+    font-weight: 700; transition: transform .35s cubic-bezier(.3,1.6,.5,1); z-index: 1000;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="greeting mono" id="greeting">hello, internet</div>
+  <h1 id="name" aria-label="Declan Jones">Declan Jones</h1>
+  <p class="tagline">Welcome to my little corner of the web: a few facts and things you can poke.</p>
+  <p class="hint mono">psst — click anywhere. drag the stickers. try the konami code.</p>
+</header>
+
+<main class="board" id="board">
+
+  <section class="sticker" style="--tilt:-2deg">
+    <div class="tape"></div>
+    <h2>👋 Hi, I'm Declan</h2>
+    <p>I live in Canada and I like making things, learning things, and occasionally breaking things on purpose. This site is one of those things.</p>
+  </section>
+
+  <section class="sticker s-yellow" style="--tilt:1.5deg">
+    <h2>🎲 Fact machine</h2>
+    <p id="fact" aria-live="polite">Press the button for a totally true fact about me.</p>
+    <button class="btn" id="factBtn">Gimme a fact</button>
+  </section>
+
+  <section class="sticker s-blue" style="--tilt:-1deg">
+    <h2>📍 Currently</h2>
+    <ul>
+      <li id="listening">Listening to: whatever's on repeat</li>
+      <li>Working on: surviving finals</li>
+      <li>Reading: the syllabus</li>
+      <li>Learning: nothing</li>
+    </ul>
+  </section>
+
+  <section class="sticker s-pink" style="--tilt:2deg">
+    <h2>🍪 Snack counter</h2>
+    <p>Feed the site a virtual snack. It's hungry.</p>
+    <div class="counter mono" id="snacks">0</div>
+    <button class="btn" id="feed">Feed 🍪</button>
+  </section>
+
+  <section class="sticker s-green" style="--tilt:-1.5deg">
+    <h2>✉️ Say hi</h2>
+    <p style="margin-bottom:.8rem">Find me around the internet:</p>
+    <div class="links">
+      <a href="mailto:reachout@declanjones.ca">Email</a>
+      <a href="https://github.com/Declan-gaelen" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/declan-jones-3a3902433" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/declan.gaelen/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mono">
+  © <span id="year"></span> Declan Jones<br>
+  <span id="clock"></span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Facts for the fact machine (add more any time) */
+const FACTS = [
+  "My go-to Tim Hortons order is a medium French vanilla.",
+  "If I were a font, I'd be this one. Obviously.",
+  "Favourite season: winter. Yes, on purpose.",
+  "I run Linux on my desktop. Fedora, btw.",
+  "I spent a year living in Norway.",
+  "I'm a first-year engineering student at Queen's."
+];
+
+const COLORS = ["#e8432e","#3b5bdb","#2fb380","#ff8fb1","#ffcf3f"];
+const EMOJI = ["🍁","✨","🎉","⭐","💥","🍩"];
+
+// Bouncy name letters
+const nameEl = document.getElementById("name");
+nameEl.innerHTML = nameEl.textContent.split(" ").map(word =>
+  `<span class="word">${[...word].map(ch =>
+    `<span class="l" style="--r:${(Math.random()*24-12).toFixed(1)}deg;--c:${COLORS[Math.floor(Math.random()*COLORS.length)]}">${ch}</span>`
+  ).join("")}</span>`
+).join(" ");
+nameEl.querySelectorAll(".l").forEach(l => {
+  l.addEventListener("click", e => {
+    e.stopPropagation();
+    l.classList.remove("spin"); void l.offsetWidth; l.classList.add("spin");
+    burst(e.clientX, e.clientY, 8);
+  });
+});
+
+// Time-aware greeting + footer clock
+const h = new Date().getHours();
+document.getElementById("greeting").textContent =
+  h < 5 ? "up late, huh?" : h < 12 ? "good morning ☀️" : h < 17 ? "good afternoon" : h < 22 ? "good evening 🌙" : "up late, huh?";
+document.getElementById("year").textContent = new Date().getFullYear();
+const clock = document.getElementById("clock");
+function tick() {
+  clock.textContent = "it's " + new Date().toLocaleTimeString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" }) + " where Declan is";
+}
+tick(); setInterval(tick, 15000);
+
+// Click-anywhere burst (skipped for visitors who prefer reduced motion)
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function burst(x, y, n = 12) {
+  if (reduceMotion.matches) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "p";
+    p.textContent = EMOJI[Math.floor(Math.random()*EMOJI.length)];
+    const a = Math.random()*Math.PI*2, d = 60 + Math.random()*110;
+    p.style.left = (x - 12) + "px"; p.style.top = (y - 12) + "px";
+    p.style.setProperty("--dx", Math.cos(a)*d + "px");
+    p.style.setProperty("--dy", Math.sin(a)*d + 40 + "px");
+    p.style.setProperty("--rot", (Math.random()*720-360) + "deg");
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("a, button, .sticker")) return;
+  burst(e.clientX, e.clientY);
+});
+
+// Fact machine (never the same twice in a row)
+let lastFact = -1;
+const factEl = document.getElementById("fact");
+document.getElementById("factBtn").addEventListener("click", e => {
+  let i; do { i = Math.floor(Math.random()*FACTS.length); } while (i === lastFact && FACTS.length > 1);
+  lastFact = i;
+  factEl.textContent = FACTS[i];
+  factEl.classList.remove("pop"); void factEl.offsetWidth; factEl.classList.add("pop");
+  burst(e.clientX, e.clientY, 6);
+});
+
+// Snack counter (remembered per visitor)
+const tEl = document.getElementById("snacks");
+let snacks = 0;
+try { snacks = parseInt(localStorage.getItem("snacks"), 10) || 0; } catch (_) {}
+tEl.textContent = snacks;
+const milestones = { 10: "10 snacks. A respectable start.", 40: "40 snacks?! Okay, it's a party now. 🎉", 100: "100 snacks. The site is now mostly snacks." };
+document.getElementById("feed").addEventListener("click", e => {
+  snacks++;
+  tEl.textContent = snacks;
+  try { localStorage.setItem("snacks", snacks); } catch (_) {}
+  burst(e.clientX, e.clientY, 5);
+  if (milestones[snacks]) toast(milestones[snacks]);
+});
+
+// Spotify "Listening to" (from functions/api/now-playing.js on Cloudflare Pages).
+// If the request fails (offline, opened as a local file, Spotify down) the placeholder stays.
+const listenEl = document.getElementById("listening");
+async function updateListening() {
+  try {
+    const r = await fetch("/api/now-playing");
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d.title) return;
+    const a = document.createElement("a");
+    if (d.url) { a.href = d.url; a.target = "_blank"; a.rel = "noopener"; }
+    a.textContent = `${d.title} — ${d.artist}`;
+    listenEl.replaceChildren(d.playing ? "Listening to: " : "Last played: ", a);
+  } catch (_) {}
+}
+updateListening();
+setInterval(() => { if (!document.hidden) updateListening(); }, 60000);
+
+// Toast helper
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+// Draggable stickers (mouse only, so phones can still scroll;
+// text, links and buttons are left alone so they can be selected/clicked)
+let z = 10;
+document.querySelectorAll(".sticker").forEach(s => {
+  let sx, sy, ox = 0, oy = 0, dragging = false;
+  if (matchMedia("(pointer: fine)").matches) s.classList.add("grabbable");
+  s.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.target.closest("a, button, p, li")) return;
+    e.preventDefault();
+    dragging = true; sx = e.clientX - ox; sy = e.clientY - oy;
+    s.classList.add("dragging"); s.style.zIndex = ++z;
+    s.setPointerCapture(e.pointerId);
+  });
+  s.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    ox = e.clientX - sx; oy = e.clientY - sy;
+    s.style.translate = `${ox}px ${oy}px`;
+  });
+  const end = () => { dragging = false; s.classList.remove("dragging"); };
+  s.addEventListener("pointerup", end);
+  s.addEventListener("pointercancel", end);
+});
+
+// Konami code → party mode
+const code = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+let recent = [];
+document.addEventListener("keydown", e => {
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key; // Caps Lock / Shift safe
+  recent = [...recent, key].slice(-code.length);                  // last 10 keys, so ↑↑↑↓↓… still works
+  if (recent.join() === code.join()) {
+    recent = [];
+    // on <html>, not <body>: a filter on body breaks position:fixed for the toast and particles
+    document.documentElement.classList.toggle("party");
+    toast(document.documentElement.classList.contains("party") ? "🕺 PARTY MODE ENGAGED" : "party's over. back to work.");
+    for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, Math.random()*innerHeight*.6, 14), i*120);
+  }
+});
+</script>
+</body>
+</html>

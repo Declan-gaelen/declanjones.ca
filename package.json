@@ -1,0 +1,12 @@
+{
+  "name": "declanjones-ca",
+  "private": true,
+  "description": "declanjones.ca: static page in public/, Spotify Pages Function in functions/",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,4 @@
+# local secrets for `wrangler pages dev`
+.dev.vars
+.wrangler/
+node_modules/

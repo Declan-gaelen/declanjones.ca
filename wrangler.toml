@@ -1,0 +1,6 @@
+# Cloudflare Pages project config, used by `wrangler pages dev` and `wrangler pages deploy`.
+# Secrets (Spotify keys) are NOT kept here: use .dev.vars locally and
+# `npx wrangler pages secret put NAME` for the live site.
+name = "declanjones"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-11-01"
