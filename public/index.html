@@ -106,6 +106,27 @@
   .s-blue { background: var(--blue); color: #fff; }
   .s-pink { background: var(--pink); }
   .s-green { background: var(--green); color: var(--ink); }
+  .s-red { background: var(--red); color: var(--ink); }
+
+  /* music sticker */
+  .cover {
+    display: grid; place-items: center; aspect-ratio: 1;
+    background: var(--ink); color: var(--paper); font-size: 3.5rem;
+    border: 3px solid var(--ink); border-radius: 14px; overflow: hidden;
+    margin-bottom: .9rem;
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  a.cover { transition: transform .15s; }
+  a.cover:hover { transform: scale(1.02); }
+  .track { font-weight: 800; font-size: 1.15rem !important; line-height: 1.25 !important; }
+  .track a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .artist { font-size: .9rem !important; margin-top: .25rem; }
+  .live {
+    position: absolute; top: 1.1rem; right: 1.1rem;
+    width: .7rem; height: .7rem; border-radius: 50%; background: var(--ink);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(.5); opacity: .4; } }
 
   .btn {
     font: inherit; font-weight: 700; font-size: 1rem;
@@ -183,11 +204,17 @@
   <section class="sticker s-blue" style="--tilt:-1deg">
     <h2>📍 Currently</h2>
     <ul>
-      <li id="listening">Listening to: whatever's on repeat</li>
       <li>Working on: surviving finals</li>
       <li>Reading: the syllabus</li>
       <li>Learning: nothing</li>
     </ul>
+  </section>
+
+  <section class="sticker s-red" style="--tilt:1deg">
+    <h2 id="musicHead">🎧 On repeat</h2>
+    <div class="cover" id="cover" aria-hidden="true">🎵</div>
+    <p class="track" id="track">Whatever's on repeat.</p>
+    <p class="artist mono" id="artist"></p>
   </section>
 
   <section class="sticker s-pink" style="--tilt:2deg">
@@ -304,19 +331,41 @@ document.getElementById("feed").addEventListener("click", e => {
   if (milestones[snacks]) toast(milestones[snacks]);
 });
 
-// Spotify "Listening to" (from functions/api/now-playing.js on Cloudflare Pages).
+// Spotify music sticker (from functions/api/now-playing.js on Cloudflare Pages).
 // If the request fails (offline, opened as a local file, Spotify down) the placeholder stays.
-const listenEl = document.getElementById("listening");
+const musicHead = document.getElementById("musicHead");
+const trackEl = document.getElementById("track");
+const artistEl = document.getElementById("artist");
 async function updateListening() {
   try {
     const r = await fetch("/api/now-playing");
     if (!r.ok) return;
     const d = await r.json();
     if (!d.title) return;
-    const a = document.createElement("a");
-    if (d.url) { a.href = d.url; a.target = "_blank"; a.rel = "noopener"; }
-    a.textContent = `${d.title} — ${d.artist}`;
-    listenEl.replaceChildren(d.playing ? "Listening to: " : "Last played: ", a);
+
+    const head = d.playing ? ["🎧 Now playing", Object.assign(document.createElement("span"), { className: "live", title: "playing right now" })]
+                           : ["🎧 Last played"];
+    musicHead.replaceChildren(...head);
+
+    // cover: a link to the song when there's a URL, otherwise a plain box
+    const cover = document.createElement(d.url ? "a" : "div");
+    cover.className = "cover"; cover.id = "cover";
+    if (d.url) { cover.href = d.url; cover.target = "_blank"; cover.rel = "noopener"; cover.tabIndex = -1; }
+    if (d.image) {
+      const img = document.createElement("img");
+      img.src = d.image; img.draggable = false;
+      img.alt = d.album ? `Album cover of ${d.album}` : "Album cover";
+      cover.append(img);
+    } else {
+      cover.textContent = "🎵"; cover.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("cover").replaceWith(cover);
+
+    const title = document.createElement(d.url ? "a" : "span");
+    if (d.url) { title.href = d.url; title.target = "_blank"; title.rel = "noopener"; }
+    title.textContent = d.title;
+    trackEl.replaceChildren(title);
+    artistEl.textContent = d.artist;
   } catch (_) {}
 }
 updateListening();

@@ -2,8 +2,8 @@
 //
 // Returns what Declan is playing on Spotify right now, or the last track played,
 // as a small JSON object the homepage reads:
-//   { playing: true,  title, artist, url }
-//   { playing: false, title, artist, url, playedAt }
+//   { playing: true,  title, artist, album, image, url }
+//   { playing: false, title, artist, album, image, url, playedAt }
 //   { playing: false }                      (nothing in history)
 //
 // Needs three secrets in the Pages project (Settings → Variables and Secrets):
@@ -58,6 +58,8 @@ function track(t) {
   return {
     title: t.name,
     artist: t.artists.map((a) => a.name).join(", "),
+    album: t.album?.name,
+    image: t.album?.images?.[0]?.url, // Spotify lists the largest (640px) first: crisp on retina
     url: t.external_urls?.spotify,
   };
 }
